@@ -80,59 +80,51 @@ export default function App() {
     return () => clearInterval(interval)
   }, [roomId])
 
-  function renderMenu() {
-    return (
-      <div style={{ padding: 20 }}>
-        <button onClick={createRoom}>Create Room</button>
-        <div style={{ marginTop: 20 }}>
-          <input
-            placeholder="Enter Room ID"
-            value={inputRoom}
-            onChange={(e) => setInputRoom(e.target.value)}
-          />
-          <button onClick={joinRoom}>Join</button>
-        </div>
-      </div>
-    )
-  }
+const renderMenu = () => {
+  return (
+    <div className="min-h-screen flex flex-col items-center justify-center bg-gray-50 p-4">
+      <div className="bg-white shadow-lg rounded-2xl p-6 w-full max-w-sm">
+        <h1 className="text-2xl font-semibold mb-4 text-center">
+          Mini App
+        </h1>
 
-  function renderGame() {
-    return (
-      <div style={{ padding: 20 }}>
-        <div>Room: {roomId}</div>
-        <div>Status: {status}</div>
-        <div>Current: {currentPlayer}</div>
-
-        <div
-          style={{
-            display: "grid",
-            gridTemplateColumns: "repeat(3, 80px)",
-            gap: "5px",
-            marginTop: 20
-          }}
+        <button
+          onClick={() => setScreen("game")}
+          className="w-full bg-black text-white py-3 rounded-xl hover:opacity-80 transition"
         >
-          {board.map((cell, i) => (
-            <div
-              key={i}
-              onClick={() => makeMove(i)}
-              style={{
-                width: "80px",
-                height: "80px",
-                background: "#eee",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                fontSize: "28px",
-                cursor: "pointer"
-              }}
-            >
-              {cell}
-            </div>
-          ))}
-        </div>
+          Start Game
+        </button>
       </div>
-    )
+    </div>
+  );
+};
+
+useEffect(() => {
+  const tg = window.Telegram?.WebApp
+  if (tg) {
+    tg.expand()
+    document.body.style.background = tg.themeParams.bg_color
   }
+}, [])
+
+  const renderGame = () => {
+  return (
+    <div className="min-h-screen flex flex-col items-center justify-center bg-gray-50 p-4">
+      <div className="bg-white shadow-lg rounded-2xl p-6 w-full max-w-sm">
+        <h1 className="text-xl font-semibold mb-4 text-center">
+          Game Screen
+        </h1>
+
+        <button
+          onClick={() => setScreen("menu")}
+          className="w-full border border-black py-3 rounded-xl"
+        >
+          Back
+        </button>
+      </div>
+    </div>
+  );
+};
 
   return (
     <div>
